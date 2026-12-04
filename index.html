@@ -34,12 +34,6 @@
     <label>Nama kantong<input id="pocketName" required maxlength="40" placeholder="Contoh: Gaji, Makan, Tabungan"></label>
     <label>Jenis<select id="pocketType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
     <button class="primary wide">Simpan kantong</button></form></dialog>
-  <dialog id="txDialog"><form id="txForm" method="dialog"><div class="dialog-head"><h3>Catat transaksi</h3><button type="button" class="close" data-close="txDialog">×</button></div>
-    <label>Jenis<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
-    <label>Kantong<select id="txPocket" required></select></label>
-    <label>Nominal (Rp)<input id="txAmount" type="number" min="1" step="1" required placeholder="50000"></label>
-    <label>Keterangan<input id="txNote" maxlength="100" placeholder="Contoh: Belanja mingguan"></label>
-    <label>Tanggal<input id="txDate" type="date" required></label>
-    <button class="primary wide">Simpan transaksi</button></form></dialog>
-  <script src="app.js"></script>
-</body></html>
+  <dialog id="txDialog"><form id="txForm" method="dialog"><div class="dialog-head"><h3 id="txDialogTitle">Catat transaksi</h3><button type="button" class="close" data-close="txDialog">×</button></div>
+    <input type="hidden" id="txId">
+    <label>Jenis<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemas
