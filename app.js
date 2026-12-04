@@ -1,6 +1,6 @@
 // Isi dua nilai ini dari Supabase Dashboard > Project Settings > API.
-const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://qgtokmgpwihioxxptwns.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_vc-qMPTc6yVNe1SZOq_hhQ_Cu6kLgh5";
 const configured = !SUPABASE_URL.startsWith("ISI_") && !SUPABASE_ANON_KEY.startsWith("ISI_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let user = null, pockets = [], chart = null;
