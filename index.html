@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <title>MyFinance</title>
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="logo">₿</span><div><b>myfinance<span>.</span></b><small>PERSONAL WALLET</small></div></div><button id="logout" class="ghost hidden">Keluar ↗</button></header>
+    <section id="loginView" class="login card">
+      <div class="eyebrow">KEUANGAN LEBIH TERATUR</div><h1>Semua uangmu,<br><span>dalam kendalimu.</span></h1>
+      <p>Catat pemasukan, pengeluaran, dan pantau kondisi keuanganmu dalam satu tempat.</p>
+      <button id="loginBtn" class="primary wide">Lanjutkan dengan Google</button>
+      <small class="muted">Data setiap akun dipisahkan secara pribadi.</small>
+    </section>
+    <section id="appView" class="hidden">
+      <div class="welcome"><div><small class="muted">SELAMAT DATANG</small><h2 id="userName">Pengguna</h2></div><div class="avatar" id="avatar">U</div></div>
+      <section class="balance card"><div class="row"><span>Saldo keseluruhan</span><span class="pill">● Aktif</span></div><h1 id="balance">Rp0</h1><div class="stats"><div><small>Pemasukan</small><b class="green" id="income">Rp0</b></div><div><small>Pengeluaran</small><b id="expense">Rp0</b></div></div></section>
+      <div class="section-head"><h3>Ringkasan keuangan</h3><span class="muted">Bulan ini</span></div>
+      <section class="card chart-card"><canvas id="financeChart"></canvas></section>
+      <div class="section-head"><h3>Kantong saya</h3><button id="addPocketOpen" class="text-btn">＋ Tambah</button></div>
+      <section id="pockets" class="pockets"></section>
+      <div class="section-head"><h3>Transaksi terbaru</h3><button id="addTxOpen" class="text-btn">＋ Catat</button></div>
+      <section id="transactions" class="card list"></section>
+    </section>
+    <footer>MYFINANCE · KEUANGAN PRIBADI</footer>
+  </main>
+
+  <dialog id="pocketDialog"><form id="pocketForm" method="dialog"><div class="dialog-head"><h3>Buat kantong</h3><button type="button" class="close" data-close="pocketDialog">×</button></div>
+    <label>Nama kantong<input id="pocketName" required maxlength="40" placeholder="Contoh: Gaji, Makan, Tabungan"></label>
+    <label>Jenis<select id="pocketType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+    <button class="primary wide">Simpan kantong</button></form></dialog>
+  <dialog id="txDialog"><form id="txForm" method="dialog"><div class="dialog-head"><h3>Catat transaksi</h3><button type="button" class="close" data-close="txDialog">×</button></div>
+    <label>Jenis<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+    <label>Kantong<select id="txPocket" required></select></label>
+    <label>Nominal (Rp)<input id="txAmount" type="number" min="1" step="1" required placeholder="50000"></label>
+    <label>Keterangan<input id="txNote" maxlength="100" placeholder="Contoh: Belanja mingguan"></label>
+    <label>Tanggal<input id="txDate" type="date" required></label>
+    <button class="primary wide">Simpan transaksi</button></form></dialog>
+  <script src="app.js"></script>
+</body></html>
