@@ -29,11 +29,18 @@
     </section>
     <footer>MYFINANCE · KEUANGAN PRIBADI</footer>
   </main>
-
   <dialog id="pocketDialog"><form id="pocketForm" method="dialog"><div class="dialog-head"><h3>Buat kantong</h3><button type="button" class="close" data-close="pocketDialog">×</button></div>
     <label>Nama kantong<input id="pocketName" required maxlength="40" placeholder="Contoh: Gaji, Makan, Tabungan"></label>
     <label>Jenis<select id="pocketType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
     <button class="primary wide">Simpan kantong</button></form></dialog>
   <dialog id="txDialog"><form id="txForm" method="dialog"><div class="dialog-head"><h3 id="txDialogTitle">Catat transaksi</h3><button type="button" class="close" data-close="txDialog">×</button></div>
     <input type="hidden" id="txId">
-    <label>Jenis<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemas
+    <label>Jenis<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+    <label>Kantong<select id="txPocket" required></select></label>
+    <label>Nominal (Rp)<input id="txAmount" type="number" min="1" step="1" required placeholder="50000"></label>
+    <label>Keterangan<input id="txNote" maxlength="100" placeholder="Contoh: Belanja mingguan"></label>
+    <label>Tanggal<input id="txDate" type="date" required></label>
+    <button class="primary wide" id="txSaveBtn">Simpan transaksi</button>
+    <button type="button" id="txDeleteBtn" class="ghost wide hidden" style="margin-top:8px;color:#ff6b6b">Hapus transaksi ini</button></form></dialog>
+  <script src="app.js"></script>
+</body></html>
